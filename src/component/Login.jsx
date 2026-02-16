@@ -32,12 +32,21 @@ const Login = () => {
       )
         .then((userCredential) => {
           const user = userCredential.user;
-          console.log("user signup=>", user);
+
           updateProfile(auth.currentUser, {
             displayName: name.current.value,
-            photoURL: "https://example.com/jane-q-user/profile.jpg",
+            photoURL: "https://avatars.githubusercontent.com/u/91967675?v=4",
           })
             .then(() => {
+              const { uid, displayName, email, photoURL } = auth.currentUser;
+              dispatch(
+                addUser({
+                  uid: uid,
+                  displayName,
+                  email,
+                  photoURL,
+                }),
+              );
               navigate("/browse");
             })
             .catch((error) => {

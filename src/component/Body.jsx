@@ -13,12 +13,13 @@ const Body = () => {
   useEffect(() => {
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        const { uid, displayName, email } = user;
+        const { uid, displayName, email, photoURL } = user;
         dispatch(
           addUser({
             uid: uid,
             displayName,
             email,
+            photoURL,
           }),
         );
       } else {

@@ -7,7 +7,7 @@ import { useSelector } from "react-redux";
 const Header = () => {
   const navigate = useNavigate();
   const user = useSelector((store) => store.user);
-  console.log(user);
+  console.log("==>", user?.photoURL);
   const handleSingOut = () => {
     signOut(auth)
       .then(() => {
@@ -26,12 +26,14 @@ const Header = () => {
       />
 
       {user && (
-        <div>
-          <button
-            className="p-2 font-bold text-xl cursor-pointer text-white"
-            onClick={handleSingOut}
-          >
-            SingOut
+        <div className="flex items-center gap-4">
+          <img
+            className="w-12 h-12 rounded-full object-cover"
+            src="https://avatars.githubusercontent.com/u/91967675?v=4"
+            alt="profile"
+          />
+          <button className="text-white font-bold" onClick={handleSingOut}>
+            Sign Out
           </button>
         </div>
       )}
