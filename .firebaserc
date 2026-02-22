@@ -1,8 +1,5 @@
 {
   "projects": {
-    "default": "mayur-movies-gpt",
-    "production": "mayur-movies-gpt"
-  },
-  "targets": {},
-  "etags": {}
+    "default": "mayur-movies-gpt"
+  }
 }

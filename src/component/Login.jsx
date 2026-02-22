@@ -7,7 +7,7 @@ import {
   signInWithEmailAndPassword,
   updateProfile,
 } from "firebase/auth";
-import { useNavigate } from "react-router-dom";
+import { LOGO, PAGE_BACKGROUND, USER_AVATAR } from "../utils/constants";
 
 const Login = () => {
   const [isSignInForm, setIsSignInForm] = useState(true);
@@ -15,7 +15,6 @@ const Login = () => {
   const email = useRef(null);
   const name = useRef(null);
   const password = useRef(null);
-  const navigate = useNavigate();
 
   const handleButtonClick = async () => {
     const message = checkValidation(
@@ -35,7 +34,7 @@ const Login = () => {
 
           updateProfile(auth.currentUser, {
             displayName: name.current.value,
-            photoURL: "https://avatars.githubusercontent.com/u/91967675?v=4",
+            photoURL: USER_AVATAR,
           })
             .then(() => {
               const { uid, displayName, email, photoURL } = auth.currentUser;
@@ -47,17 +46,13 @@ const Login = () => {
                   photoURL,
                 }),
               );
-              navigate("/browse");
             })
-            .catch((error) => {
-              navigate("/");
-            });
+            .catch((error) => {});
         })
         .catch((error) => {
           const errorCode = error.code;
           const errorMessage = error.message;
           setErrorMessage(errorMessage);
-          navigate("/");
         });
     } else {
       signInWithEmailAndPassword(
@@ -67,14 +62,11 @@ const Login = () => {
       )
         .then((userCredential) => {
           const user = userCredential.user;
-          console.log("user sign In=>", user);
-          navigate("/browse");
         })
         .catch((error) => {
           const errorCode = error.code;
           const errorMessage = error.message;
           setErrorMessage(errorMessage);
-          navigate("/");
         });
     }
   };
@@ -86,13 +78,10 @@ const Login = () => {
     <div className="">
       <Header />
       <div className="absolute">
-        <img
-          src="https://assets.nflxext.com/ffe/siteui/vlv3/4371a395-0e42-46ae-be36-5755eebc638b/web/IN-en-20260209-TRIFECTA-perspective_3a6d8659-ddfe-4547-9584-dce64c02c230_large.jpg"
-          alt=""
-        />
+        <img src={PAGE_BACKGROUND} alt="" className="" />
       </div>
       <form
-        className="w-full md:w-3/12 absolute p-12 bg-black my-15 mx-auto right-0 left-0 text-white rounded-lg bg-opacity-80"
+        className="w-full md:w-3/12 absolute p-12 bg-black my-15 mx-auto right-0 left-0 text-white rounded-lg opacity-85"
         onSubmit={(e) => e.preventDefault()}
       >
         <h1 className="font-bold text-3xl py-4">
